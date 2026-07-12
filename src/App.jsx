@@ -143,9 +143,9 @@ function App() {
         {/* ─── Desktop Sidebar ─── */}
         <aside className="desktop-nav sidebar">
           {/* Logo */}
-          <div className="sidebar-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-            <img src="/logo.png" alt="Logo" style={{ width: '32px', height: '32px', borderRadius: '8px', objectFit: 'cover' }} />
-            <span className="text-gradient">SaludTracker</span>
+          <div className="sidebar-logo" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <img src="/logo.jpg" alt="Logo" style={{ width: '32px', height: '32px', borderRadius: '8px', objectFit: 'cover' }} />
+            <h1 className="font-title text-gradient" style={{ margin: 0, fontSize: '1.4rem' }}>SaludTracker</h1>
           </div>
 
           {/* User card */}
