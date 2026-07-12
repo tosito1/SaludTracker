@@ -92,17 +92,24 @@ const Auth = () => {
   };
 
   const handleGoogleLogin = async () => {
-    if (Capacitor.isNativePlatform()) {
-      toast.error('El login con Google requiere configuración manual extra en la app nativa. Por ahora, usa correo y contraseña.', { duration: 5000 });
-      return;
-    }
-    const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
-      toast.success('¡Bienvenido!');
-      navigate('/');
+      if (Capacitor.isNativePlatform()) {
+        const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
+        const result = await FirebaseAuthentication.signInWithGoogle();
+        if (result.credential?.idToken) {
+          const credential = GoogleAuthProvider.credential(result.credential.idToken);
+          await signInWithCredential(auth, credential);
+          toast.success('¡Bienvenido!');
+          navigate('/');
+        }
+      } else {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+        toast.success('¡Bienvenido!');
+        navigate('/');
+      }
     } catch (error) {
-      toast.error(error.message.replace('Firebase: ', ''));
+      toast.error(error.message?.replace('Firebase: ', '') || 'Error al iniciar con Google');
     }
   };
 
