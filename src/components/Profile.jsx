@@ -65,7 +65,7 @@ const Profile = ({ installPrompt, handleInstallClick }) => {
   useEffect(() => {
     const loadProfileData = async () => {
       if (auth.currentUser) {
-        setDisplayName(auth.currentUser.displayName || auth.currentUser.email.split('@')[0]);
+        setDisplayName(auth.currentUser.displayName || (auth.currentUser.email ? auth.currentUser.email.split('@')[0] : 'Usuario'));
         const data = await getUserData();
         setHealthScore(data.healthScore || 0);
         setGamification(data.gamification || { badges: [], level: 1, xp: 0 });
@@ -301,7 +301,7 @@ const Profile = ({ installPrompt, handleInstallClick }) => {
       <div className="gsap-element glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem', border: '1px solid rgba(34,211,165,0.2)' }}>
         <div className="flex gap-4" style={{ flexWrap: 'wrap' }}>
           {Object.entries(BADGES_MAP).filter(([id, info]) => info.type === 'good').map(([id, info]) => {
-            const hasBadge = gamification.badges.includes(id);
+            const hasBadge = (gamification.badges || []).includes(id);
             const BadgeIcon = info.icon;
             return (
               <div key={id} className="flex-col items-center justify-center text-center" style={{ width: '100px', gap: '0.5rem', opacity: hasBadge ? 1 : 0.3, filter: hasBadge ? 'none' : 'grayscale(100%)' }}>
@@ -322,7 +322,7 @@ const Profile = ({ installPrompt, handleInstallClick }) => {
       <div className="gsap-element glass-card" style={{ padding: '1.5rem', border: '1px solid rgba(247,48,74,0.2)' }}>
         <div className="flex gap-4" style={{ flexWrap: 'wrap' }}>
           {Object.entries(BADGES_MAP).filter(([id, info]) => info.type === 'bad').map(([id, info]) => {
-            const hasBadge = gamification.badges.includes(id);
+            const hasBadge = (gamification.badges || []).includes(id);
             const BadgeIcon = info.icon;
             return (
               <div key={id} className="flex-col items-center justify-center text-center" style={{ width: '100px', gap: '0.5rem', opacity: hasBadge ? 1 : 0.3, filter: hasBadge ? 'none' : 'grayscale(100%)' }}>
