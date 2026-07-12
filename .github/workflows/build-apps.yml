@@ -64,13 +64,6 @@ jobs:
           name: saludtracker-android-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Upload APK to Google Drive
-        uses: Wtzd8645/upload-to-google-drive-action@v2
-        with:
-          credentials: ${{ secrets.DRIVE_CREDENTIALS }}
-          src_path: android/app/build/outputs/apk/debug/app-debug.apk
-          dest_folder: 1Ohwae4NQxQnuzeJLLSgV7_hS25Y2yF-Q
-
   build-ios:
     name: Build iOS IPA
     runs-on: macos-latest
@@ -106,10 +99,3 @@ jobs:
         with:
           name: saludtracker-ios-ipa
           path: ios/App/saludtracker-ios-unsigned.ipa
-
-      - name: Upload IPA to Google Drive
-        uses: Wtzd8645/upload-to-google-drive-action@v2
-        with:
-          credentials: ${{ secrets.DRIVE_CREDENTIALS }}
-          src_path: ios/App/saludtracker-ios-unsigned.ipa
-          dest_folder: 1Ohwae4NQxQnuzeJLLSgV7_hS25Y2yF-Q
