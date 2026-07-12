@@ -5,10 +5,12 @@ import {
   createUserWithEmailAndPassword, 
   onAuthStateChanged,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  signInWithCredential
 } from 'firebase/auth';
 import toast from 'react-hot-toast';
 import { Heart, ArrowRight, Sparkles } from 'lucide-react';
+import { BUILD_TIME } from '../build_info';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -229,6 +231,11 @@ const Auth = () => {
               {!loading && <ArrowRight size={18} />}
             </button>
           </form>
+
+          {/* BUILD INFO TO VERIFY NEW APK */}
+          <div className="text-center text-xs text-white/30 mt-4 font-mono">
+            Build: {BUILD_TIME}
+          </div>
         </div>
 
         <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
