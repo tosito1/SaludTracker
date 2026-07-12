@@ -54,7 +54,9 @@ const Profile = ({ installPrompt, handleInstallClick }) => {
   const [isPublic, setIsPublic] = useState(true);
   const [loading, setLoading] = useState(true);
   const [isDark, setIsDark] = useState(document.documentElement.classList.contains('light-mode') === false);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(Notification.permission === 'granted');
+  const [notificationsEnabled, setNotificationsEnabled] = useState(
+    typeof Notification !== 'undefined' ? Notification.permission === 'granted' : false
+  );
   const [showQr, setShowQr] = useState(false);
   
   const navigate = useNavigate();
@@ -133,8 +135,8 @@ const Profile = ({ installPrompt, handleInstallClick }) => {
   };
 
   const enableNotifications = async () => {
-    if (!messaging) {
-      toast.error('Las notificaciones no están soportadas en este navegador.');
+    if (!messaging || typeof Notification === 'undefined') {
+      toast.error('Las notificaciones no están soportadas en este navegador o aplicación nativa.');
       return;
     }
 
