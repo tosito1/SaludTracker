@@ -1,0 +1,5 @@
+{
+  "appId": "org.saludtracker.app",
+  "appName": "SaludTracker",
+  "webDir": "dist"
+}
