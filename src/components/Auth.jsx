@@ -12,6 +12,7 @@ import { Heart, ArrowRight, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { Capacitor } from '@capacitor/core';
 
 gsap.registerPlugin(useGSAP);
 
@@ -91,6 +92,10 @@ const Auth = () => {
   };
 
   const handleGoogleLogin = async () => {
+    if (Capacitor.isNativePlatform()) {
+      toast.error('El login con Google requiere configuración manual extra en la app nativa. Por ahora, usa correo y contraseña.', { duration: 5000 });
+      return;
+    }
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
